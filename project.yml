@@ -1,0 +1,64 @@
+name: SwipeClean
+options:
+  bundleIdPrefix: com.swipeclean
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+targets:
+  SwipeClean:
+    type: application
+    platform: iOS
+    sources:
+      - path: PhotoDelete
+        excludes:
+          - "Preview Content"
+    resources:
+      - path: PhotoDelete/Assets.xcassets
+      - path: PhotoDelete/Preview Content
+    settings:
+      base:
+        INFOPLIST_FILE: PhotoDelete/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.azotov.swipeclean
+        PRODUCT_NAME: SwipeClean
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: false
+        CODE_SIGN_STYLE: Automatic
+
+  SwipeCleanTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: SwipeCleanTests
+    dependencies:
+      - target: SwipeClean
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.azotov.swipeclean.tests
+        GENERATE_INFOPLIST_FILE: true
+        CODE_SIGN_STYLE: Automatic
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/SwipeClean.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SwipeClean"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+schemes:
+  SwipeClean:
+    build:
+      targets:
+        SwipeClean: all
+        SwipeCleanTests: [test]
+    test:
+      gatherCoverageData: true
+      targets:
+        - SwipeCleanTests
+  SwipeCleanTests:
+    build:
+      targets:
+        SwipeClean: [build]
+        SwipeCleanTests: [test]
+    test:
+      gatherCoverageData: true
+      targets:
+        - SwipeCleanTests
